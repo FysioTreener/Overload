@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f5e3a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Training Log">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Training Log</title>
+<style>
+:root{--bg:#f3f6f2;--card:#fff;--tx:#15201a;--mut:#4f5a52;--ac:#1f5e3a;--bd:#d3dbd4;--dg:#b42318;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#101612;--card:#1a231d;--tx:#eaf1eb;--mut:#a9b8ad;--ac:#2f7d4f;--bd:#2d3a31;--dg:#ff8a7a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,sans-serif;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+main{max-width:680px;margin:0 auto;padding:16px 16px 80px}h1{font-size:26px;margin:8px 0 14px}
+h2{font-size:14px;margin:20px 0 8px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.card,.exb{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:10px}.exb{background:var(--bg);padding:10px}
+.row{display:flex;gap:8px;align-items:center}.sp{justify-content:space-between}.mut{color:var(--mut);font-size:13px}
+input,textarea,select{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:9px;min-width:0;margin-bottom:6px}
+.exb input,.exb select{background:var(--card)}
+button{font:inherit;border-radius:10px;padding:10px 14px;background:var(--card);color:var(--tx);border:1px solid var(--bd);cursor:pointer}
+button.p{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:600}button.w{width:100%;margin-bottom:8px}
+button.g{background:none;border:0;color:var(--mut);padding:6px 8px}button.d{color:var(--dg)}
+button.chip{padding:6px 12px;border-radius:99px;margin:0 6px 6px 0}button.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.client{cursor:pointer}
+.sr{display:grid;grid-template-columns:78px 1fr 1fr 86px;gap:6px;align-items:center;padding:3px 0}.sr input{margin:0;padding:7px}.sr.h{font-size:11px;color:var(--mut)}
+.sr select{margin:0;padding:7px}
+.xc{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-bottom:8px;padding:14px;border-radius:14px;min-height:64px}.xc>span:first-child{flex:1}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--bg);color:var(--mut);border:1px solid var(--bd)}
+.pill.ok{background:#e3efe7;color:#1b4d32;border-color:#e3efe7}.pill.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.seg{display:flex;gap:6px}.sg{flex:1;height:8px;border-radius:99px;background:var(--bd)}.sg.d{background:#5e9477}.sg.c{background:var(--ac)}
+.big2{display:flex;gap:16px;margin-top:14px}.big2>div{flex:1}.bn{font-size:38px;font-weight:700;line-height:1.1}.bn small{font-size:18px;color:var(--mut);font-weight:600}
+.stp{width:56px;height:56px;font-size:26px;flex:none;padding:0}.pv{height:56px;text-align:center;font-size:28px;font-weight:700;margin:0}
+.rb{flex:1;min-height:52px;font-size:18px;font-weight:700}.rb.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+@media (prefers-color-scheme:dark){.pill.ok{background:#1f3a2a;color:#cfe8d8;border-color:#1f3a2a}.sg.d{background:#4f8a69}}
+html{-webkit-text-size-adjust:100%}button{min-height:44px}
+.narrow{max-width:560px;margin:0 auto}.xg{display:grid;gap:8px;grid-template-columns:1fr}.xg .xc{margin:0}
+@media (min-width:768px){main{max-width:960px;padding:24px 32px 80px}.xg{grid-template-columns:1fr 1fr}}
+.code{font:600 18px ui-monospace,monospace;background:var(--bg);padding:8px 10px;border-radius:8px;word-break:break-all;display:block}
+.empty{text-align:center;color:var(--mut);padding:26px 10px}.err{color:var(--dg);font-size:14px}
+
+</style></head><body><main id="app">Loading…</main>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithPopup,signOut,GoogleAuthProvider,FacebookAuthProvider,OAuthProvider,signInWithCredential,signInWithRedirect,getRedirectResult,deleteUser} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,addDoc,updateDoc,deleteDoc,collection,getDocs,query,where} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+// 1) PASTE YOUR FIREBASE WEB APP CONFIG HERE (Project settings → Your apps)
+const firebaseConfig = {
+  apiKey: "AIzaSyDXRD8-k1Z0LQSzMiX4OaBQIowXkGJxq2E",
+  authDomain: "daolrevo.firebaseapp.com",
+  projectId: "daolrevo",
+  storageBucket: "daolrevo.firebasestorage.app",
+  messagingSenderId: "976113804942",
+  appId: "1:976113804942:web:d908d5e2e6a10618918bdf"
+};
+
+const $=s=>document.querySelector(s),root=$("#app");
+if(!firebaseConfig.apiKey){root.innerHTML='<h1>Setup needed</h1><p>Paste your Firebase web config into <code>firebaseConfig</code> in <code>public/index.html</code>, then redeploy. See the README.</p>';throw new Error("Firebase config missing")}
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num=v=>{const x=parseFloat(String(v??"").replace(",","."));return isNaN(x)?null:x};
+const rng=s=>{const m=String(s||"").match(/(\d+(?:[.,]\d+)?)\s*[-–]\s*(\d+(?:[.,]\d+)?)/);if(m)return[num(m[1]),num(m[2])];const x=num(s);return[x,x]};
+const fm=x=>String(+x.toFixed(2));
+const U={reps:"reps",time:"sec",distance:"m"};
+const TERMS_V="1";
+const blankEx=()=>({name:"",mode:"reps",warm:[],work:[{load:"",target:""}]});
+let user,role,terms,view={n:"week"},lib={},clients=[],cur,weeks=[],wk=null,log={},ed=null,armed=null,msg="";
+
+const providers={google:()=>new GoogleAuthProvider(),facebook:()=>new FacebookAuthProvider(),
+  apple:()=>{const p=new OAuthProvider("apple.com");p.addScope("email");p.addScope("name");return p}};
+
+const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+async function signIn(p){
+  if(NATIVE){ // inside the iPhone/Android app: native sign-in, then hand the credential to the web SDK
+    const FA=window.Capacitor.registerPlugin("FirebaseAuthentication");let cred;
+    if(p==="google"){const r=await FA.signInWithGoogle({skipNativeAuth:true});cred=GoogleAuthProvider.credential(r.credential.idToken,r.credential.accessToken)}
+    else if(p==="facebook"){const r=await FA.signInWithFacebook({skipNativeAuth:true});cred=FacebookAuthProvider.credential(r.credential.accessToken)}
+    else{const r=await FA.signInWithApple({skipNativeAuth:true});cred=new OAuthProvider("apple.com").credential({idToken:r.credential.idToken,rawNonce:r.credential.nonce})}
+    await signInWithCredential(auth,cred);return}
+  try{await signInWithPopup(auth,providers[p]())}
+  catch(x){if(["auth/popup-blocked","auth/operation-not-supported-in-this-environment","auth/web-storage-unsupported"].includes(x.code))await signInWithRedirect(auth,providers[p]());else throw x}}
+getRedirectResult(auth).catch(x=>{msg=x.message});
+if("serviceWorker" in navigator&&!NATIVE&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+
+
+onAuthStateChanged(auth,async u=>{
+  user=u;if(!u){role=null;return login()}
+  try{const s=await getDoc(doc(db,"users",u.uid));
+    role=s.exists()?s.data().role:null;lib=s.exists()?(s.data().library||{}):{};
+    terms=s.exists()?s.data().terms:null;
+    if(!role)return pickRole();if(terms!==TERMS_V)return showTerms();await boot()}catch(e){fail(e)}
+});
+function fail(e){console.error(e);root.innerHTML='<div class="card"><b>Something went wrong</b><p class="err">'+esc(e.message)+'</p><button onclick="location.reload()">Reload</button></div>'}
+function login(){root.innerHTML='<h1>Training Log</h1><p class="mut">Sign in to continue.</p>'+
+  ['google:Google','apple:Apple','facebook:Facebook'].map(x=>{const[a,b]=x.split(":");return '<button class="w" data-a="login" data-p="'+a+'">Continue with '+b+'</button>'}).join("")+'<p class="err">'+esc(msg)+'</p>'}
+function pickRole(){root.innerHTML='<h1>Welcome</h1><p class="mut">How will you use the app? (This can’t be changed later.)</p><button class="p w" data-a="role" data-r="trainer">I’m a trainer</button><button class="w" data-a="role" data-r="client">I’m a client</button>'}
+function showTerms(){
+  const ok=terms===TERMS_V;
+  root.innerHTML='<h1>Disclaimer</h1><div class="card"><p style="margin-top:0">Training carries physical risk. By using this app you confirm that:</p><ul style="padding-left:20px;margin:0"><li style="margin-bottom:8px">You are responsible for your own health and safety. You use the app and perform every exercise, load and plan at your own risk.</li><li style="margin-bottom:8px">Check with a doctor before training if you have an injury, a medical condition or are pregnant. Stop right away if you feel pain, dizziness or unwell.</li><li style="margin-bottom:8px">Plans and automatic suggestions are general and may not suit you. They are not medical advice.</li><li style="margin-bottom:8px">To the extent permitted by law, the app’s owner, your trainer and its developers are not liable for any injury, loss or damage resulting from its use.</li></ul></div>'+(ok?'<button class="w" data-a="back">Close</button>':'<label class="row" style="margin:14px 0"><input type="checkbox" id="ag" style="width:auto;margin:0"> I have read this and accept full responsibility for my use of the app.</label><p class="err" id="te"></p><button class="p w" data-a="accept">Accept and continue</button><button class="g" data-a="out">Sign out</button>');
+}
+function showAccount(){
+  root.innerHTML=bar()+'<button class="g" data-a="back">‹ Back</button><h1>Account</h1><div class="card"><b>'+esc(user.displayName||"")+'</b><div class="mut">'+esc(user.email||"")+' · '+role+'</div><button class="w" style="margin-top:12px" data-a="terms">Read the disclaimer</button></div><h2>Delete account</h2><div class="card">'+(role==="trainer"?'<p style="margin-top:0">This permanently deletes your account, all your clients, their plans and everything they logged. Your clients will lose access. This cannot be undone.</p>':'<p style="margin-top:0">This permanently deletes your account and everything you logged (reps, RIR, comments, feedback). Your trainer keeps your name and plan, but you are removed from the app. This cannot be undone.</p>')+'<input id="dconf" placeholder="Type DELETE to confirm" autocapitalize="characters"><p class="err" id="derr"></p><button class="w" style="color:var(--dg)" data-a="delacct">Delete my account and data</button></div>'}
+async function deleteAccount(){
+  const uid=user.uid;
+  if(role==="trainer"){
+    const q=await getDocs(query(collection(db,"clients"),where("trainerId","==",uid)));
+    for(const c of q.docs){for(const s of["weeks","logs"]){const r=await getDocs(collection(db,"clients",c.id,s));await Promise.all(r.docs.map(d=>deleteDoc(d.ref)))}await deleteDoc(c.ref)}
+  }else{
+    const q=await getDocs(query(collection(db,"clients"),where("linkedUid","==",uid)));
+    for(const c of q.docs){const r=await getDocs(collection(db,"clients",c.id,"logs"));await Promise.all(r.docs.map(d=>deleteDoc(d.ref)));await updateDoc(c.ref,{linkedUid:null})}
+  }
+  await deleteDoc(doc(db,"users",uid));
+  await deleteUser(auth.currentUser)}
+async function boot(){
+  const q=await getDocs(query(collection(db,"clients"),where(role==="trainer"?"trainerId":"linkedUid","==",user.uid)));
+  clients=q.docs.map(d=>({id:d.id,...d.data()}));
+  if(role==="client"&&clients.length===1)return open(clients[0].id);
+  cur=null;view={n:"week"};home()}
+const bar=()=>'<div class="row sp"><span class="mut">'+esc(user.displayName||user.email||"")+' · '+role+'</span><span><button class="g" data-a="acct">Account</button><button class="g" data-a="out">Sign out</button></span></div>';
+
+function home(){
+  let h=bar()+'<h1>'+(role==="trainer"?"Clients":"My trainers")+'</h1>'+
+  (clients.map(c=>'<div class="card client" data-a="open" data-id="'+c.id+'"><b>'+esc(c.name)+'</b><div class="mut">'+esc(c.goal||"")+(role==="trainer"?(c.linkedUid?" · Linked":" · Invite pending"):"")+'</div></div>').join("")||'<div class="empty">'+(role==="trainer"?"No clients yet.":"You’re not linked to a trainer yet.")+'</div>');
+  h+=role==="trainer"?'<h2>Add client</h2><div class="card"><input id="nm" placeholder="Name"><input id="gl" placeholder="Goal"><button class="p w" data-a="addc">Add &amp; get invite code</button></div>'
+   :'<h2>Join with invite code</h2><div class="card"><input id="cd" placeholder="Code from your trainer"><button class="p w" data-a="join">Join</button><p class="err">'+esc(msg)+'</p></div>';
+  root.innerHTML=h;msg=""}
+
+const getLog=async(c,w)=>{const s=await getDoc(doc(db,"clients",c,"logs",w));return s.exists()?s.data():{}};
+async function open(id,sel){
+  cur=clients.find(c=>c.id===id)||cur;
+  const q=await getDocs(collection(db,"clients",id,"weeks"));
+  weeks=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.n-b.n);
+  wk=sel&&weeks.find(w=>w.id===sel)?sel:(weeks.length?weeks[weeks.length-1].id:null);
+  log=wk?await getLog(id,wk):{};view={n:"week"};detail()}
+
+const planOf=w=>w.plan||1;
+const inPlanCount=()=>weeks.filter(x=>planOf(x)===(cur.plan||1)).length;
+const pwOf=w=>w.pw||weeks.filter(x=>planOf(x)===planOf(w)&&x.n<=w.n).length;
+const planLen=w=>(w&&w.pl)||cur.planWeeks||4;
+function detail(){
+  const t=role==="trainer",w=weeks.find(x=>x.id===wk),pl=cur.planWeeks||4,done=weeks.length>0&&inPlanCount()>=pl;
+  let h=bar()+(t||clients.length>1?'<button class="g" data-a="back">‹ Back</button>':'')+'<h1>'+esc(cur.name)+'</h1>'+(w?'<div class="mut" style="margin:-8px 0 12px">Plan '+planOf(w)+' · week '+pwOf(w)+' of '+planLen(w)+'</div>':'');
+  if(t&&!cur.linkedUid)h+='<div class="card"><div class="mut">Invite code — send this to your client:</div><span class="code">'+cur.id+'</span></div>';
+  if(t)h+='<div class="card"><div class="mut">Auto-progression settings</div><div class="row"><input id="inc" inputmode="decimal" value="'+(cur.inc??2.5)+'" title="Load step"><input id="pwk" inputmode="numeric" value="'+(cur.planWeeks??4)+'" title="Plan length in weeks"><button data-a="saveset">Save</button></div><div class="mut">Load step (kg) · Plan length (weeks)</div><label class="row" style="margin-top:8px"><input type="checkbox" id="rir" style="width:auto;margin:0"'+(cur.rirOn!==false?' checked':'')+'> Ask for RIR after each working set</label><label class="row" style="margin-top:8px"><input type="checkbox" id="rd" style="width:auto;margin:0"'+(cur.reactiveDeload!==false?' checked':'')+'> Suggest deloads (exercises that stall or decline)</label></div>';
+  if(done)h+='<div class="card mut">'+(t?'Plan complete ('+pl+' weeks). Start a new plan to continue.':'This plan is complete. Your trainer will start the next one.')+'</div>';
+  h+=weeks.map(x=>'<button class="chip'+(x.id===wk?' on':'')+'" data-a="wk" data-id="'+x.id+'">W'+x.n+(x.days.some(d=>d.exercises.some(e=>e.dl))?' · deload':'')+'</button>').join("");
+  if(t)h+='<div class="row" style="margin:6px 0">'+(weeks.length?(done?'<button class="p" data-a="newplan">Start new plan</button>':'<button class="p" data-a="gen">Generate next week</button>'):'')+(done?'':'<button data-a="newweek">+ Blank week</button>')+(w?'<button data-a="edit">Edit</button>':'')+'</div>';
+  h+=w?weekView(w,t):'<div class="empty">No training weeks yet.</div>';
+  if(t&&w)h+='<button class="g d" data-a="delw">Delete this week</button><button class="g d" data-a="delc">Delete client</button>';
+  root.innerHTML=h;armed=null}
+
+function sets(e){return[...e.warm.map((s,i)=>({kind:"w",i,s})),...e.work.map((s,i)=>({kind:"k",i,s}))]}
+const skey=(di,ei,x)=>di+"_"+ei+"_"+x.kind+x.i;
+const ldone=(di,ei,x)=>String(log.done?.[skey(di,ei,x)]??"").trim()!=="";
+function nav(v,rp){view=v;try{rp?history.replaceState(v,""):history.pushState(v,"")}catch(e){}paint();scrollTo(0,0)}
+function up(v){if(history.state&&history.state.n&&history.state.n!=="week"){history.back()}else{view=v;paint();scrollTo(0,0)}}
+function paint(){const w=weeks.find(x=>x.id===wk);if(!cur)return home();if(!w||view.n==="week")return detail();if(view.n==="ex")return exView(w);return setView(w)}
+addEventListener("popstate",e=>{view=e.state||{n:"week"};if(cur&&!ed)paint()});
+async function saveLog(p){
+  const mg=(a,b)=>{for(const k in b){if(b[k]&&typeof b[k]==="object"&&!Array.isArray(b[k])){a[k]=a[k]||{};mg(a[k],b[k])}else a[k]=b[k]}};
+  mg(log,p);try{await setDoc(doc(db,"clients",cur.id,"logs",wk),p,{merge:true})}catch(x){fail(x)}}
+function curSet(){const w=weeks.find(x=>x.id===wk),e=w.days[view.di].exercises[view.ei],ss=sets(e),idx=ss.findIndex(y=>y.kind===view.kind&&y.i===view.i);
+  return{w,e,ss,idx,x:ss[idx],k:skey(view.di,view.ei,ss[idx])}}
+
+/* Week page: one card per exercise */
+function weekView(w,t){
+  const dls=w.days.flatMap(d=>d.exercises.filter(e=>e.dl).map(e=>e.name));let h=dls.length?'<div class="card mut">Deload (performance stalled or declined): '+esc(dls.join(", "))+'.</div>':'';
+  h+=w.days.map((d,di)=>'<h2>'+esc(d.name)+'</h2><div class="xg">'+d.exercises.map((e,ei)=>{
+    const ss=sets(e),n=ss.filter(x=>ldone(di,ei,x)).length;
+    const st=n===ss.length&&n>0?["Done","ok"]:n>0?[n+"/"+ss.length,"ok"]:["To do",""];
+    return '<button class="xc" data-a="ex" data-d="'+di+'" data-e="'+ei+'"><span><b>'+esc(e.name)+'</b><span class="mut" style="display:block">'+(e.warm.length?e.warm.length+' warm-up · ':'')+e.work.length+' working set'+(e.work.length>1?'s':'')+(e.dl?' · deload':'')+'</span></span><span class="pill '+st[1]+'">'+st[0]+'</span><span class="mut">›</span></button>'}).join("")+'</div>').join("");
+  h+='<div class="card"><div class="mut">Week feedback — fatigue (1 fresh – 5 exhausted)</div><select data-lk="fat"'+(t?' disabled':'')+'><option value="">–</option>'+[1,2,3,4,5].map(n=>'<option'+(log.fatigue===n?' selected':'')+'>'+n+'</option>').join("")+'</select><textarea data-lk="fn" rows="2" placeholder="How did the week go?"'+(t?' disabled':'')+'>'+esc(log.fnote||"")+'</textarea></div>';
+  return h}
+
+/* Exercise page: its sets + comments */
+function exView(w){
+  const{di,ei}=view,e=w.days[di].exercises[ei],t=role==="trainer",ss=sets(e),u=U[e.mode||"reps"],ck=di+"_"+ei,cm=(log.comments||{})[ck]||{};
+  const nxt=ss.find(x=>!ldone(di,ei,x))||ss[0];
+  let h=bar()+'<button class="g" data-a="back2">‹ Week '+w.n+'</button><div class="mut">'+esc(w.days[di].name)+'</div><h1>'+esc(e.name)+'</h1>';
+  h+='<button class="p w" data-a="set" data-kind="'+nxt.kind+'" data-i="'+nxt.i+'">'+(ss.some(x=>ldone(di,ei,x))?"Continue":"Start")+'</button>';
+  h+=ss.map(x=>{const dn=String(log.done?.[skey(di,ei,x)]??"").trim();
+    return '<button class="xc" data-a="set" data-kind="'+x.kind+'" data-i="'+x.i+'"><span><b>'+(x.kind==="w"?"Warm-up ":"Working set ")+(x.i+1)+'</b><span class="mut" style="display:block">'+esc(x.s.load||"–")+' · '+esc(x.s.target||"–")+' '+u+'</span></span><span class="pill '+(dn?"ok":"")+'">'+(dn?esc(dn)+' '+u:"To do")+'</span><span class="mut">›</span></button>'}).join("");
+  h+='<div class="card"><div class="mut">Client comment</div><input data-lk="cc" data-k="'+ck+'" value="'+esc(cm.client||"")+'"'+(t?' disabled':'')+'><div class="mut">Trainer comment</div><input data-lk="tc" data-k="'+ck+'" value="'+esc(cm.trainer||"")+'"'+(t?'':' disabled')+'></div>';
+  root.innerHTML='<div class="narrow">'+h+'</div>'}
+
+/* Set page: one set at a time */
+function setView(w){
+  const{e,ss,idx,x,k}=curSet(),{di,ei,kind,i}=view,u=U[e.mode||"reps"],isW=kind==="w",rv=log.rir?.[k],rir=!isW&&cur.rirOn!==false;
+  let h=bar()+'<button class="g" data-a="back1">‹ '+esc(e.name)+'</button>';
+  h+='<div class="seg">'+ss.map((y,j)=>'<span class="sg'+(ldone(di,ei,y)?' d':'')+(j===idx?' c':'')+'"></span>').join("")+'</div><div class="mut" style="margin:6px 0 12px">Set '+(idx+1)+' of '+ss.length+' · '+(isW?"warm-up":"working set "+(i+1))+'</div>';
+  h+='<div class="card"><span class="pill '+(isW?"":"on")+'">'+(isW?"WARM-UP SET":"WORKING SET")+'</span><div class="big2"><div><div class="mut">Weight / level</div><div class="bn">'+esc(x.s.load||"–")+'</div></div><div><div class="mut">'+(isW?"Reps to do":"Target")+'</div><div class="bn">'+esc(x.s.target||"–")+'<small> '+u+'</small></div></div></div></div>';
+  h+='<div class="mut" style="margin:6px 0">Performed ('+u+')</div><div class="row"><button class="stp" aria-label="Less" data-a="step" data-dir="-1">−</button><input id="pv" class="pv" data-lk="done" data-k="'+k+'" inputmode="decimal" value="'+esc(log.done?.[k]??"")+'"><button class="stp" aria-label="More" data-a="step" data-dir="1">+</button></div>';
+  if(rir)h+='<div class="mut" style="margin:14px 0 4px">Reps left in the tank (RIR)</div><div class="row" id="rirs">'+[0,1,2,3,4].map(n=>'<button class="rb'+(rv===n?' on':'')+'" data-a="rir" data-v="'+n+'">'+(n===4?"4+":n)+'</button>').join("")+'</div>';
+  h+='<button class="p w" style="margin-top:16px" data-a="next">'+(idx<ss.length-1?"Log set &amp; continue":"Log set &amp; finish")+'</button>';
+  if(idx>0)h+='<button class="g" data-a="prevset">‹ Previous set</button>';
+  root.innerHTML='<div class="narrow">'+h+'</div>'}
+
+/* ---------- auto-generation of the next week ---------- */
+function findEx(w,name){const k=String(name).trim().toLowerCase();
+  for(let di=0;di<w.days.length;di++)for(let ei=0;ei<w.days[di].exercises.length;ei++){const e=w.days[di].exercises[ei];if(String(e.name).trim().toLowerCase()===k)return{e,di,ei}}return null}
+function exStats(h,name){const f=findEx(h.w,name);if(!f)return null;const{e,di,ei}=f;
+  let reps=0,miss=0,tot=0,best=0;const loads=[];
+  e.work.forEach((s,si)=>{const v=num(h.lg.done?.[di+"_"+ei+"_k"+si]),lo=rng(s.target)[0],l=num(s.load);
+    if(l!=null)loads.push(l);if(v!=null){tot++;reps+=v;if(lo!=null&&v<lo)miss++;if(l!=null)best=Math.max(best,l*(1+v/30))}});
+  return{e,di,ei,dl:!!e.dl,logged:tot,reps,miss:tot?miss/tot:null,perf:(e.mode||"reps")==="reps"&&best>0?Math.round(best*10)/10:reps,load:loads.length?Math.max(...loads):String(e.work[0]?.load??"")}}
+/* hist = recent weeks, newest first: [{w:week,lg:log}] */
+function progress(hist,cl,n){
+  const inc=Math.max(.5,+cl.inc||2.5),rd=x=>Math.round(x/inc)*inc,L=hist[0],fat=+L.lg.fatigue||0,cuts=[],backs=[];let anyUp=false;
+  const sug=[];const days=L.w.days.map(d=>({name:d.name,exercises:d.exercises.map(e0=>{
+    const st=hist.map(h=>exStats(h,e0.name)),s0=st[0];
+    const nd=st.map((x,i)=>x&&!x.dl&&x.logged>0?{...x,i}:null).filter(Boolean);
+    const after=!!(s0&&s0.dl);
+    const bi=after?(nd[0]?nd[0].i:0):0,bs=st[bi]||s0,e=bs.e,lg=hist[bi].lg;
+    const m=e0.mode||"reps",stp=m==="time"?5:m==="distance"?.1:0;
+    const rs=e.work.map((s,si)=>{const[lo,hi]=rng(s.target);return{lo,hi,dn:num(lg.done?.[bs.di+"_"+bs.ei+"_k"+si])}});
+    const all=rs.length>0&&rs.every(r=>r.dn!=null&&r.lo!=null),hitTop=all&&rs.every(r=>r.dn>=r.hi);
+    let act=hitTop?"up":"hold";
+    if(fat>=4&&act==="up")act="hold";
+    const rv=e.work.map((s,si)=>num(lg.rir?.[bs.di+"_"+bs.ei+"_k"+si])).filter(v=>v!=null);
+    if(cl.rirOn!==false&&act==="up"&&rv.length&&rv.reduce((x,y)=>x+y,0)/rv.length<1)act="hold";
+    let dl=false,why="";
+    if(after)act="hold";
+    else if(cl.reactiveDeload!==false&&!hitTop&&s0&&s0.logged>0&&nd[0]&&nd[0].i===0){
+      const B=nd.length>=3?Math.max(...nd.slice(2).map(x=>x.perf)):null;
+      if(B!=null&&nd[1].i===1&&nd[0].perf<B&&nd[1].perf<B){dl=true;why="declined"}
+      else if(nd[2]&&nd[1].i===1&&nd[2].i===2&&nd[0].load===nd[1].load&&nd[1].load===nd[2].load&&nd[0].reps<=nd[1].reps&&nd[1].reps<=nd[2].reps){dl=true;why="stalled"}
+    }
+    if(after)backs.push(e0.name);if(act==="up")anyUp=true;
+    const oldTop=num(e.work[0]?.load);
+    const work=e.work.map(s=>{let load=s.load,target=s.target;const l=num(load);
+      if(l!=null){if(m==="reps"&&act==="up")load=fm(rd(l+inc))}
+      if(stp&&act==="up"){const[lo,hi]=rng(target);if(lo!=null){const f=v=>m==="time"?v+stp:v*(1+stp);target=fm(f(lo))+"-"+fm(f(hi))}}
+      return{load,target}});
+    const nt=num(work[0]?.load);
+    const warm=e.warm.map(s=>{const l=num(s.load);return l!=null&&oldTop&&nt!=null?{load:fm(rd(l/oldTop*nt)),target:s.target}:{...s}});
+    const out={name:e0.name,mode:m,warm,work};
+    if(dl)sug.push({name:e0.name,why,ref:out});return out})}));
+  const parts=[];
+  if(sug.length)parts.push(sug.length+(sug.length>1?" exercises":" exercise")+" may need a deload: "+sug.map(x=>x.name+" ("+x.why+")").join(", ")+". See the suggestions below.");
+  if(backs.length)parts.push("Back to pre-deload loads, no increase: "+backs.join(", ")+".");
+  if(anyUp)parts.push("Loads +"+inc+" kg where every working set hit the top of its range"+(cl.rirOn!==false?" (and RIR averaged 1+)":"")+"; time/distance targets raised; warm-ups rescaled.");
+  else if(!sug.length&&!backs.length&&fat<4)parts.push("No increases: not every working set reached the top of its range yet, or RIR averaged under 1.");
+  if(fat>=4)parts.push("High fatigue reported: no load increases this week.");
+  return{n,deload:false,days,note:parts.join(" "),sug,lowFreq:L.w.days.length<3}}
+async function generate(np){
+  const rec=weeks.slice(-8).reverse();
+  const logs=await Promise.all(rec.map(w=>getLog(cur.id,w.id)));
+  ed={id:null,...progress(rec.map((w,i)=>({w,lg:logs[i]})),cur,weeks[weeks.length-1].n+1)};ed.plan=np?(cur.plan||1)+1:(cur.plan||1);ed.pw=np?1:inPlanCount()+1;editor()}
+
+/* ---------- plan editor ---------- */
+function deloadEx(e,inc){const rd=x=>Math.round(x/inc)*inc,oldTop=num(e.work[0]?.load);
+  e.work=e.work.map(s=>{const l=num(s.load);return{load:l!=null?fm(rd(l*.9)):s.load,target:s.target}});
+  if(e.work.length>2)e.work.pop();
+  const nt=num(e.work[0]?.load);
+  e.warm=e.warm.map(s=>{const l=num(s.load);return l!=null&&oldTop&&nt!=null?{load:fm(rd(l/oldTop*nt)),target:s.target}:{...s}});
+  e.dl=true}
+function sugHTML(){
+  const L=(ed.sug||[]).filter(x=>!x.dismissed&&ed.days.some(d=>d.exercises.includes(x.ref)));
+  if(!L.length)return"";
+  return '<div class="card mut">Before deloading, check sleep, stress and nutrition'+(ed.lowFreq?'. This plan has fewer than 3 sessions a week, so life factors are more likely than training fatigue':'')+'. A deload cuts the weight by 10% and drops one working set.</div>'+
+  ed.sug.map((x,i)=>L.includes(x)?'<div class="card"><b>Deload suggestion: '+esc(x.name)+'</b><div class="mut" style="margin:4px 0 10px">'+(x.why==="declined"?"Below its previous best two weeks in a row.":"Same weight for 3 weeks in a row without more reps.")+'</div>'+(x.applied?'<span class="pill ok">Deload applied</span> <button class="g" data-a="sugU" data-s="'+i+'">Undo</button>':'<div class="row"><button class="p" data-a="sugA" data-s="'+i+'">Apply deload</button><button data-a="sugD" data-s="'+i+'">Dismiss</button></div>')+'</div>':'').join("")}
+function editor(){
+  const a=(d,e)=>'data-d="'+d+'"'+(e!==undefined?' data-e="'+e+'"':'');
+  root.innerHTML=bar()+'<button class="g" data-a="cancel">‹ Cancel</button><h1>Week '+ed.n+'</h1>'+(ed.pw?'<div class="mut" style="margin:-8px 0 10px">Plan '+(ed.plan||1)+' · week '+ed.pw+' of '+(ed.pl||cur.planWeeks||4)+'</div>':'')+(ed.note?'<div class="card mut">'+esc(ed.note)+' Review and edit, then save to publish.</div>':'')+sugHTML()+
+  '<datalist id="lib">'+Object.keys(lib).map(k=>'<option value="'+esc(k)+'">').join("")+'</datalist>'+
+  ed.days.map((d,di)=>'<div class="card"><div class="row"><input '+a(di)+' data-f="dname" value="'+esc(d.name)+'" placeholder="Day name"><button class="g d" data-a="rmd" '+a(di)+'>✕</button></div>'+
+   d.exercises.map((e,ei)=>{const x=a(di,ei);
+    return '<div class="exb"><div class="row"><input '+x+' data-f="name" list="lib" value="'+esc(e.name)+'" placeholder="Exercise"><button class="g d" data-a="rme" '+x+'>✕</button></div>'+
+    '<select '+x+' data-f="mode">'+Object.keys(U).map(m=>'<option value="'+m+'"'+(e.mode===m?' selected':'')+'>'+{reps:"Reps",time:"Time (sec)",distance:"Distance (m)"}[m]+'</option>').join("")+'</select>'+
+    ['warm','work'].map(k=>'<div class="mut">'+(k==="warm"?"Warm-up sets · weight/level · fixed reps":"Working sets · weight/level · range")+'</div>'+
+     e[k].map((s,si)=>{const y=x+' data-k="'+k+'" data-s="'+si+'"';return '<div class="row"><input '+y+' data-f="load" value="'+esc(s.load)+'" placeholder="20 or Level 3"><input '+y+' data-f="target" value="'+esc(s.target)+'" placeholder="'+(k==="warm"?"10":"8-12")+'"><button class="g d" data-a="rms" '+y+'>✕</button></div>'}).join("")+
+     '<button class="g" data-a="adds" '+x+' data-k="'+k+'">+ '+(k==="warm"?"warm-up":"working")+' set</button>').join("")+'</div>'}).join("")+
+   '<button class="w" data-a="adde" '+a(di)+'>+ Exercise</button></div>').join("")+
+  '<button class="w" data-a="addd">+ Day</button><button class="p w" data-a="savew">Save week</button>'}
+
+root.addEventListener("input",e=>{
+  const el=e.target,D=el.dataset;if(!ed||D.f===undefined)return;
+  const t=D.k?ed.days[D.d].exercises[D.e][D.k][D.s]:D.e!==undefined?ed.days[D.d].exercises[D.e]:ed.days[D.d];
+  t[D.f==="dname"?"name":D.f]=el.value;
+});
+
+root.addEventListener("change",async e=>{
+  const el=e.target,t=el.dataset.lk;if(!t)return;const v=el.value.trim(),k=el.dataset.k;
+  const p=t==="done"?{done:{[k]:v}}:t==="cc"?{comments:{[k]:{client:v}}}:t==="tc"?{comments:{[k]:{trainer:v}}}:t==="rir"?{rir:{[k]:v===""?null:+v}}:t==="fat"?{fatigue:+v||null}:{fnote:v};
+  await saveLog(p)});
+
+root.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,D=b.dataset;
+  try{
+  if(a==="login"){msg="";try{await signIn(D.p)}catch(x){msg=x.message;login()}}
+  else if(a==="out")await signOut(auth);
+  else if(a==="terms")showTerms();
+  else if(a==="acct")showAccount();
+  else if(a==="delacct"){
+    if($("#dconf").value.trim()!=="DELETE"){$("#derr").textContent="Type DELETE (in capitals) to confirm.";return}
+    const ls=user.metadata&&Date.parse(user.metadata.lastSignInTime);
+    if(ls&&Date.now()-ls>4*60e3){$("#derr").textContent="For your security, sign out and sign in again, then delete your account within a few minutes.";return}
+    b.textContent="Deleting…";msg="Your account and data were deleted.";await deleteAccount()}
+  else if(a==="accept"){if(!$("#ag").checked){$("#te").textContent="Please tick the box to continue.";return}
+    await setDoc(doc(db,"users",user.uid),{terms:TERMS_V,termsAt:new Date().toISOString()},{merge:true});terms=TERMS_V;await boot()}
+  else if(a==="role"){role=D.r;await setDoc(doc(db,"users",user.uid),{role},{merge:true});terms=null;showTerms()}
+  else if(a==="addc"){const n=$("#nm").value.trim();if(!n)return;
+    const c={trainerId:user.uid,name:n,goal:$("#gl").value.trim(),linkedUid:null,inc:2.5,reactiveDeload:true,rirOn:true,planWeeks:4,plan:1};
+    const r=await addDoc(collection(db,"clients"),c);clients.push({id:r.id,...c});await open(r.id)}
+  else if(a==="join"){const code=$("#cd").value.trim();if(!code)return;
+    try{const s=await getDoc(doc(db,"clients",code));if(!s.exists()||s.data().linkedUid)throw 0;
+      await updateDoc(doc(db,"clients",code),{linkedUid:user.uid})}catch(x){msg="Invalid or already-used code.";return home()}
+    await boot()}
+  else if(a==="open")await open(D.id);
+  else if(a==="back")await boot();
+  else if(a==="wk"){wk=D.id;log=await getLog(cur.id,wk);view={n:"week"};detail()}
+  else if(a==="ex")nav({n:"ex",di:+D.d,ei:+D.e});
+  else if(a==="set")nav({n:"set",di:view.di,ei:view.ei,kind:D.kind,i:+D.i});
+  else if(a==="back2")up({n:"week"});
+  else if(a==="back1")up({n:"ex",di:view.di,ei:view.ei});
+  else if(a==="step"){const{e,x,k}=curSet(),el=$("#pv"),m=e.mode||"reps",sz=m==="time"?5:m==="distance"?10:1;
+    let v=num(el.value);if(v==null)v=rng(x.s.target)[1]??0;else v=Math.max(0,v+(+D.dir)*sz);el.value=fm(v);await saveLog({done:{[k]:fm(v)}})}
+  else if(a==="rir"){const{k}=curSet();await saveLog({rir:{[k]:+D.v}});document.querySelectorAll("#rirs .rb").forEach(bt=>bt.classList.toggle("on",bt===b))}
+  else if(a==="next"||a==="prevset"){const{ss,idx,k}=curSet();
+    if(a==="next"){const pv=$("#pv").value.trim();if(pv!=="")await saveLog({done:{[k]:pv}})}
+    const j=a==="next"?idx+1:idx-1;
+    if(j>=0&&j<ss.length)nav({n:"set",di:view.di,ei:view.ei,kind:ss[j].kind,i:ss[j].i},true);else up({n:"ex",di:view.di,ei:view.ei})}
+  else if(a==="saveset"){const v={inc:Math.max(.5,num($("#inc").value)||2.5),rirOn:$("#rir").checked,reactiveDeload:$("#rd").checked,planWeeks:Math.min(52,Math.max(1,Math.round(num($("#pwk").value)||4)))};
+    await updateDoc(doc(db,"clients",cur.id),v);Object.assign(cur,v);detail()}
+  else if(a==="newweek"){ed={id:null,n:(weeks.length?weeks[weeks.length-1].n:0)+1,deload:false,plan:cur.plan||1,pw:inPlanCount()+1,days:[{name:"Day 1",exercises:[]}]};editor()}
+  else if(a==="gen")await generate();
+  else if(a==="newplan")await generate(true);
+  else if(a==="edit"){const w=weeks.find(x=>x.id===wk);ed=JSON.parse(JSON.stringify(w));editor()}
+  else if(a==="cancel"){ed=null;detail()}
+  else if(a==="sugA"){const x=ed.sug[+D.s];if(!x.applied){x.orig=JSON.parse(JSON.stringify({warm:x.ref.warm,work:x.ref.work,dl:x.ref.dl}));deloadEx(x.ref,Math.max(.5,+cur.inc||2.5));x.applied=true}editor()}
+  else if(a==="sugU"){const x=ed.sug[+D.s];Object.assign(x.ref,x.orig);if(!x.orig.dl)delete x.ref.dl;x.applied=false;editor()}
+  else if(a==="sugD"){ed.sug[+D.s].dismissed=true;editor()}
+  else if(a==="addd"){ed.days.push({name:"Day "+(ed.days.length+1),exercises:[]});editor()}
+  else if(a==="rmd"){ed.days.splice(+D.d,1);editor()}
+  else if(a==="adde"){ed.days[+D.d].exercises.push(blankEx());editor()}
+  else if(a==="rme"){ed.days[+D.d].exercises.splice(+D.e,1);editor()}
+  else if(a==="adds"){const arr=ed.days[+D.d].exercises[+D.e][D.k];arr.push(arr.length?{...arr[arr.length-1]}:{load:"",target:""});editor()}
+  else if(a==="rms"){ed.days[+D.d].exercises[+D.e][D.k].splice(+D.s,1);editor()}
+  else if(a==="savew"){
+    const days=ed.days.map(d=>({name:d.name||"Day",exercises:d.exercises.filter(x=>x.name.trim())})).filter(d=>d.exercises.length);
+    if(!days.length)return;
+    days.forEach(d=>d.exercises.forEach(x=>x.warm.forEach(w=>{const r=rng(w.target)[0];if(r!=null)w.target=fm(r)})));
+    const data={n:ed.n,deload:!!ed.deload,plan:ed.plan||cur.plan||1,pw:ed.pw||pwOf({n:ed.n,plan:ed.plan||cur.plan||1}),pl:ed.pl||cur.planWeeks||4,days};let id=ed.id;
+    if(id)await setDoc(doc(db,"clients",cur.id,"weeks",id),data);else id=(await addDoc(collection(db,"clients",cur.id,"weeks"),data)).id;
+    if(data.plan>(cur.plan||1)){await updateDoc(doc(db,"clients",cur.id),{plan:data.plan});cur.plan=data.plan}
+    days.forEach(d=>d.exercises.forEach(x=>{lib[x.name]=1}));
+    await setDoc(doc(db,"users",user.uid),{library:lib},{merge:true});
+    ed=null;await open(cur.id,id)}
+  else if(a==="delw"){if(armed!==b){armed=b;b.textContent="Tap again to confirm";return}
+    await deleteDoc(doc(db,"clients",cur.id,"weeks",wk));await deleteDoc(doc(db,"clients",cur.id,"logs",wk));await open(cur.id)}
+  else if(a==="delc"){if(armed!==b){armed=b;b.textContent="Tap again to confirm";return}
+    for(const s of ["weeks","logs"]){const q=await getDocs(collection(db,"clients",cur.id,s));await Promise.all(q.docs.map(d=>deleteDoc(d.ref)))}
+    await deleteDoc(doc(db,"clients",cur.id));await boot()}
+  }catch(x){fail(x)}});
+</script></body></html>
