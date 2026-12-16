@@ -38,10 +38,12 @@ button.chip{padding:6px 12px;border-radius:99px;margin:0 6px 6px 0}button.chip.o
 html{-webkit-text-size-adjust:100%}button{min-height:44px}
 .narrow{max-width:560px;margin:0 auto}.xg{display:grid;gap:8px;grid-template-columns:1fr}.xg .xc{margin:0}
 @media (min-width:768px){main{max-width:960px;padding:24px 32px 80px}.xg{grid-template-columns:1fr 1fr}}
+.langbar{max-width:680px;margin:0 auto;padding:8px 16px 0;text-align:right}.langbar button{min-height:36px;font-weight:600}
+@media (min-width:768px){.langbar{max-width:960px;padding:8px 32px 0}}
 .code{font:600 18px ui-monospace,monospace;background:var(--bg);padding:8px 10px;border-radius:8px;word-break:break-all;display:block}
 .empty{text-align:center;color:var(--mut);padding:26px 10px}.err{color:var(--dg);font-size:14px}
 
-</style></head><body><main id="app">Loading…</main>
+</style></head><body><div class="langbar"><button class="g" id="langbtn">Eesti</button></div><main id="app">Loading…</main>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInWithPopup,signOut,GoogleAuthProvider,FacebookAuthProvider,OAuthProvider,signInWithCredential,signInWithRedirect,getRedirectResult,deleteUser} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
@@ -85,6 +87,80 @@ async function signIn(p){
 getRedirectResult(auth).catch(x=>{msg=x.message});
 if("serviceWorker" in navigator&&!NATIVE&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 
+
+/*LANG-START*/
+const ET={"+ Blank week": "+ Tühi nädal", "+ Day": "+ Päev", "+ Exercise": "+ Harjutus", "+ warm-up set": "+ soojendusseeria", "+ working set": "+ tööseeria", "Accept and continue": "Nõustu ja jätka", "Account": "Konto", "Add & get invite code": "Lisa ja loo kutsekood", "Add client": "Lisa klient", "Apply deload": "Rakenda kergendus", "Ask for RIR after each working set": "Küsi RIR-i pärast iga tööseeriat", "Auto-progression settings": "Automaatse progressiooni seaded", "Back": "Tagasi", "Cancel": "Tühista", "Previous set": "Eelmine seeria", "reps": "kordust", "sec": "sek", "· client": "· klient", "· trainer": "· treener", "Before deloading, check sleep, stress and nutrition. A deload cuts the weight by 10% and drops one working set.": "Enne kergendust kontrolli und, stressi ja toitumist. Kergendus vähendab raskust 10% ja jätab ära ühe tööseeria.", "Before deloading, check sleep, stress and nutrition. This plan has fewer than 3 sessions a week, so life factors are more likely than training fatigue. A deload cuts the weight by 10% and drops one working set.": "Enne kergendust kontrolli und, stressi ja toitumist. Selles plaanis on alla 3 treeningu nädalas, seega on elustiili tegurid tõenäolisemad kui treeningväsimus. Kergendus vähendab raskust 10% ja jätab ära ühe tööseeria.", "Below its previous best two weeks in a row.": "Eelmisest parimast tulemusest madalam kaks nädalat järjest.", "Same weight for 3 weeks in a row without more reps.": "Sama raskus 3 nädalat järjest ilma korduste lisandumiseta.", "Check with a doctor before training if you have an injury, a medical condition or are pregnant. Stop right away if you feel pain, dizziness or unwell.": "Konsulteeri enne treenimist arstiga, kui sul on vigastus, terviseprobleem või oled rase. Lõpeta kohe, kui tunned valu, peapööritust või halba enesetunnet.", "Client comment": "Kliendi kommentaar", "Trainer comment": "Treeneri kommentaar", "Clients": "Kliendid", "Close": "Sulge", "Continue": "Jätka", "Start": "Alusta", "Continue with Google": "Jätka Google’iga", "Continue with Apple": "Jätka Apple’iga", "Continue with Facebook": "Jätka Facebookiga", "Try the demo as a client": "Proovi demot kliendina", "Try the demo as a trainer": "Proovi demot treenerina", "Delete": "Kustuta", "Delete account": "Kustuta konto", "Delete client": "Kustuta klient", "Delete my account and data": "Kustuta minu konto ja andmed", "Delete this week": "Kustuta see nädal", "Deload applied": "Kergendus rakendatud", "Disclaimer": "Vastutusest loobumine", "Dismiss": "Jäta vahele", "Distance (m)": "Distants (m)", "Time (sec)": "Aeg (sek)", "Reps": "Kordused", "Done": "Tehtud", "To do": "Tegemata", "Edit": "Muuda", "Generate next week": "Loo järgmine nädal", "Undo": "Võta tagasi", "Save": "Salvesta", "Save week": "Salvesta nädal", "I have read this and accept full responsibility for my use of the app.": "Olen seda lugenud ja võtan rakenduse kasutamise eest täieliku vastutuse.", "Invite code — send this to your client:": "Kutsekood — saada see oma kliendile:", "Load step (kg) · Plan length (weeks)": "Raskuse samm (kg) · Plaani pikkus (nädalat)", "Log set & continue": "Salvesta seeria ja jätka", "Log set & finish": "Salvesta seeria ja lõpeta", "No training weeks yet.": "Treeningnädalaid pole veel.", "This plan is complete. Your trainer will start the next one.": "See plaan on lõppenud. Sinu treener alustab järgmist.", "Plans and automatic suggestions are general and may not suit you. They are not medical advice.": "Plaanid ja automaatsed soovitused on üldised ega pruugi sulle sobida. Need ei ole meditsiiniline nõuanne.", "Read the disclaimer": "Loe vastutusest loobumist", "Reload": "Laadi uuesti", "Reps left in the tank (RIR)": "Mitu kordust oli veel varuks? (RIR)", "Reps left in the tank": "Varu kordusi", "Reps to do": "Tehtavad kordused", "Sign in to continue.": "Jätkamiseks logi sisse.", "Sign out": "Logi välja", "Something went wrong": "Midagi läks valesti", "Start new plan": "Alusta uut plaani", "Suggest deloads (exercises that stall or decline)": "Soovita kergendust (harjutused, mis seisavad paigal või taanduvad)", "Target": "Siht", "Weight / level": "Raskus / tase", "This permanently deletes your account and everything you logged (reps, RIR, comments, feedback). Your trainer keeps your name and plan, but you are removed from the app. This cannot be undone.": "See kustutab jäädavalt sinu konto ja kõik, mida oled logisse kandnud (kordused, RIR, kommentaarid, tagasiside). Sinu treener säilitab sinu nime ja plaani, kuid sind eemaldatakse rakendusest. Seda ei saa tagasi võtta.", "This permanently deletes your account, all your clients, their plans and everything they logged. Your clients will lose access. This cannot be undone.": "See kustutab jäädavalt sinu konto, kõik sinu kliendid, nende plaanid ja kõik, mida nad on logisse kandnud. Sinu kliendid kaotavad ligipääsu. Seda ei saa tagasi võtta.", "To the extent permitted by law, the app’s owner, your trainer and its developers are not liable for any injury, loss or damage resulting from its use.": "Seadusega lubatud ulatuses ei vastuta rakenduse omanik, sinu treener ega arendajad rakenduse kasutamisest tuleneva vigastuse, kahju ega kaotuse eest.", "Training Log": "Treeningpäevik", "Training carries physical risk. By using this app you confirm that:": "Treening kätkeb füüsilist riski. Rakendust kasutades kinnitad, et:", "You are responsible for your own health and safety. You use the app and perform every exercise, load and plan at your own risk.": "Sa vastutad oma tervise ja ohutuse eest. Kasutad rakendust ning sooritad kõik harjutused, koormused ja plaanid omal vastutusel.", "WARM-UP SET": "SOOJENDUSSEERIA", "WORKING SET": "TÖÖSEERIA", "Warm-up sets · weight/level · fixed reps": "Soojendusseeriad · raskus/tase · kindlad kordused", "Working sets · weight/level · range": "Tööseeriad · raskus/tase · vahemik", "Week feedback — fatigue (1 fresh – 5 exhausted)": "Nädala tagasiside — väsimus (1 värske – 5 kurnatud)", "Welcome": "Tere tulemast", "How will you use the app? (This can’t be changed later.)": "Kuidas sa rakendust kasutad? (Seda ei saa hiljem muuta.)", "I’m a trainer": "Olen treener", "I’m a client": "Olen klient", "My trainers": "Minu treenerid", "You’re not linked to a trainer yet.": "Sa pole veel ühegi treeneriga seotud.", "No clients yet.": "Kliente pole veel.", "Join with invite code": "Liitu kutsekoodiga", "Join": "Liitu", "Invalid or already-used code.": "Kehtetu või juba kasutatud kood.", "Please tick the box to continue.": "Jätkamiseks märgi ruut.", "Type DELETE (in capitals) to confirm.": "Kinnitamiseks kirjuta DELETE (suurtähtedega).", "For your security, sign out and sign in again, then delete your account within a few minutes.": "Turvalisuse huvides logi välja ja uuesti sisse, seejärel kustuta konto mõne minuti jooksul.", "Your account and data were deleted.": "Sinu konto ja andmed kustutati.", "Deleting…": "Kustutan…", "Tap again to confirm": "Puuduta kinnitamiseks uuesti", "Confirm?": "Kinnita?", "Loading…": "Laen…", "How did the week go?": "Kuidas nädal läks?", "Day name": "Päeva nimi", "Exercise": "Harjutus", "Goal": "Eesmärk", "Name": "Nimi", "Less": "Vähem", "More": "Rohkem", "Load step": "Raskuse samm", "Plan length in weeks": "Plaani pikkus nädalates", "Type DELETE to confirm": "Kinnitamiseks kirjuta DELETE", "20 or Level 3": "20 või 3. tase", "Code from your trainer": "Kood treenerilt"};
+const pl=(n,a,b)=>n+" "+(+n===1?a:b);
+const UN={reps:"kordust",sec:"sek",m:"m"};
+const ETR=[
+ [/^Plan (\d+) · week (\d+) of (\d+)$/,(m,a,b,c)=>"Plaan "+a+" · nädal "+b+" / "+c],
+ [/^Plan complete \((\d+) weeks\)\. Start a new plan to continue\.$/,(m,n)=>"Plaan on lõppenud ("+n+" nädalat). Jätkamiseks alusta uut plaani."],
+ [/^Set (\d+) of (\d+) · warm-up$/,(m,a,b)=>"Seeria "+a+" / "+b+" · soojendus"],
+ [/^Set (\d+) of (\d+) · working set (\d+)$/,(m,a,b,c)=>"Seeria "+a+" / "+b+" · tööseeria "+c],
+ [/^(?:(\d+) warm-up · )?(\d+) working sets?( · deload)?$/,(m,w,k,d)=>(w?pl(w,"soojendusseeria","soojendusseeriat")+" · ":"")+pl(k,"tööseeria","tööseeriat")+(d?" · kergendus":"")],
+ [/^Performed \((reps|sec|m)\)$/,(m,u)=>"Sooritatud ("+UN[u]+")"],
+ [/^(.+) · (.+) (reps|sec|m)$/,(m,a,b,u)=>a+" · "+b+" "+UN[u]],
+ [/^(\d+(?:\.\d+)?) (reps|sec|m)$/,(m,n,u)=>n+" "+UN[u]],
+ [/^‹ Week (\d+)$/,(m,n)=>"‹ Nädal "+n],[/^Week (\d+)$/,(m,n)=>"Nädal "+n],
+ [/^Warm-up (\d+)$/,(m,n)=>"Soojendus "+n],[/^Working set (\d+)$/,(m,n)=>"Tööseeria "+n],
+ [/^Deload suggestion: (.*)$/,(m,n)=>"Kergenduse soovitus: "+n],
+ [/^Deload \(performance stalled or declined\): (.*)\.$/,(m,n)=>"Kergendus (sooritus seisab paigal või langeb): "+n+"."],
+ [/^(.*) · (Linked|Invite pending)$/,(m,a,b)=>a+" · "+(b==="Linked"?"Seotud":"Kutse ootel")],
+ [/^(.*) · (trainer|client)$/,(m,a,b)=>a+" · "+(b==="trainer"?"treener":"klient")],
+ [/^‹ (.+)$/,(m,x)=>"‹ "+(ET[x]||x)]
+];
+const ETS=[
+ [/(\d+) exercises? may need a deload: /g,(m,n)=>"Kergendust võib vajada "+n+(+n===1?" harjutus":" harjutust")+": "],
+ [/ \(stalled\)/g," (seisab paigal)"],[/ \(declined\)/g," (taandub)"],
+ [/See the suggestions below\./g,"Vaata soovitusi allpool."],
+ [/Back to pre-deload loads, no increase: /g,"Tagasi kergenduse-eelse raskuse juurde, tõstmist pole: "],
+ [/Loads \+([\d.]+) kg where every working set hit the top of its range \(and RIR averaged 1\+\); time\/distance targets raised; warm-ups rescaled\./g,(m,x)=>"Raskus +"+x+" kg seal, kus kõik tööseeriad jõudsid vahemiku ülapiirini (ja RIR oli keskmiselt 1+); aja/distantsi sihid tõstetud; soojendused ümber arvutatud."],
+ [/Loads \+([\d.]+) kg where every working set hit the top of its range; time\/distance targets raised; warm-ups rescaled\./g,(m,x)=>"Raskus +"+x+" kg seal, kus kõik tööseeriad jõudsid vahemiku ülapiirini; aja/distantsi sihid tõstetud; soojendused ümber arvutatud."],
+ [/No increases: not every working set reached the top of its range yet, or RIR averaged under 1\./g,"Tõstmist pole: kõik tööseeriad pole veel vahemiku ülapiirini jõudnud või RIR oli keskmiselt alla 1."],
+ [/High fatigue reported: no load increases this week\./g,"Teatati suurest väsimusest: sel nädalal raskust ei tõsteta."],
+ [/Review and edit, then save to publish\./g,"Vaata üle, muuda ja salvesta avaldamiseks."]
+];
+function tx(s){
+  if(typeof LANG==="undefined"||LANG!=="et")return s;
+  const m=s.match(/^(\s*)([\s\S]*?)(\s*)$/),core=m[2];
+  if(!core)return s;
+  let r=ET[core];
+  if(r===undefined){for(const[re,fn]of ETR){const k=core.match(re);if(k){r=typeof fn==="function"?fn(...k):fn;break}}}
+  if(r===undefined){r=core;for(const[re,fn]of ETS)r=r.replace(re,fn)}
+  return m[1]+r+m[3]}
+/*LANG-END*/
+
+/* ---------- language switch (English / Estonian) ---------- */
+let LANG="en";
+try{LANG=localStorage.getItem("tl.lang")||(((navigator.language||"").toLowerCase().startsWith("et"))?"et":"en")}catch(e){}
+function trNode(n){
+  if(n.__tr===undefined||n.nodeValue!==n.__tr)n.__en=n.nodeValue;
+  n.__tr=tx(n.__en);if(n.nodeValue!==n.__tr)n.nodeValue=n.__tr}
+function trEl(el){
+  for(const a of["placeholder","title","aria-label"]){
+    if(!el.hasAttribute||!el.hasAttribute(a))continue;
+    el.__a=el.__a||{};const cur=el.getAttribute(a);
+    if(!el.__a[a]||cur!==el.__a[a].tr)el.__a[a]={en:cur};
+    const t=tx(el.__a[a].en);el.__a[a].tr=t;if(cur!==t)el.setAttribute(a,t)}}
+function trTree(node){
+  if(node.nodeType===3)return trNode(node);
+  if(node.nodeType!==1)return;
+  trEl(node);
+  const w=document.createTreeWalker(node,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT);
+  let n;while((n=w.nextNode()))n.nodeType===3?trNode(n):trEl(n)}
+function setLang(l){
+  LANG=l;try{localStorage.setItem("tl.lang",l)}catch(e){}
+  document.documentElement.lang=l;document.title=l==="et"?"Treeningpäevik":"Training Log";
+  const b=$("#langbtn");if(b)b.textContent=l==="et"?"English":"Eesti";
+  trTree(root)}
+if(typeof MutationObserver!=="undefined"){
+  new MutationObserver(ms=>{for(const m of ms){
+    if(m.type==="characterData")trNode(m.target);
+    else if(m.type==="attributes")trEl(m.target);
+    else m.addedNodes.forEach(trTree)}})
+  .observe(root,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["placeholder","title","aria-label"]});
+  const lb=$("#langbtn");if(lb){lb.onclick=()=>setLang(LANG==="et"?"en":"et")}
+  setLang(LANG)}
 
 onAuthStateChanged(auth,async u=>{
   user=u;if(!u){role=null;return login()}
