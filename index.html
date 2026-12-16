@@ -38,12 +38,12 @@ button.chip{padding:6px 12px;border-radius:99px;margin:0 6px 6px 0}button.chip.o
 html{-webkit-text-size-adjust:100%}button{min-height:44px}
 .narrow{max-width:560px;margin:0 auto}.xg{display:grid;gap:8px;grid-template-columns:1fr}.xg .xc{margin:0}
 @media (min-width:768px){main{max-width:960px;padding:24px 32px 80px}.xg{grid-template-columns:1fr 1fr}}
-.langbar{max-width:680px;margin:0 auto;padding:8px 16px 0;text-align:right}.langbar button{min-height:36px;font-weight:600}
+.langbar{max-width:680px;margin:0 auto;padding:8px 16px 0;text-align:right}.langbar button{min-height:44px;padding:6px 10px}.langbar svg{display:block;height:20px;width:auto;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
 @media (min-width:768px){.langbar{max-width:960px;padding:8px 32px 0}}
 .code{font:600 18px ui-monospace,monospace;background:var(--bg);padding:8px 10px;border-radius:8px;word-break:break-all;display:block}
 .empty{text-align:center;color:var(--mut);padding:26px 10px}.err{color:var(--dg);font-size:14px}
 
-</style></head><body><div class="langbar"><button class="g" id="langbtn">Eesti</button></div><main id="app">Loading…</main>
+</style></head><body><div class="langbar"><button class="g" id="langbtn" aria-label="Eesti keel" title="Eesti keel"><svg viewBox="0 0 33 22" aria-hidden="true"><rect width="33" height="7.34" fill="#0072CE"/><rect y="7.33" width="33" height="7.34" fill="#000000"/><rect y="14.66" width="33" height="7.34" fill="#FFFFFF"/></svg></button></div><main id="app">Loading…</main>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInWithPopup,signOut,GoogleAuthProvider,FacebookAuthProvider,OAuthProvider,signInWithCredential,signInWithRedirect,getRedirectResult,deleteUser} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
@@ -148,10 +148,11 @@ function trTree(node){
   trEl(node);
   const w=document.createTreeWalker(node,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT);
   let n;while((n=w.nextNode()))n.nodeType===3?trNode(n):trEl(n)}
+const FLAG_ET='<svg viewBox="0 0 33 22" aria-hidden="true"><rect width="33" height="7.34" fill="#0072CE"/><rect y="7.33" width="33" height="7.34" fill="#000000"/><rect y="14.66" width="33" height="7.34" fill="#FFFFFF"/></svg>';const FLAG_EN='<svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="ukA"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="ukB"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#ukA)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#FFFFFF" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ukB)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#FFFFFF" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>';
 function setLang(l){
   LANG=l;try{localStorage.setItem("tl.lang",l)}catch(e){}
   document.documentElement.lang=l;document.title=l==="et"?"Treeningpäevik":"Training Log";
-  const b=$("#langbtn");if(b)b.textContent=l==="et"?"English":"Eesti";
+  const b=$("#langbtn");if(b){b.innerHTML=l==="et"?FLAG_EN:FLAG_ET;const nm=l==="et"?"English":"Eesti keel";b.setAttribute("aria-label",nm);b.setAttribute("title",nm)}
   trTree(root)}
 if(typeof MutationObserver!=="undefined"){
   new MutationObserver(ms=>{for(const m of ms){
