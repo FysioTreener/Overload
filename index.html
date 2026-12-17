@@ -43,7 +43,7 @@ html{-webkit-text-size-adjust:100%}button{min-height:44px}
 .code{font:600 18px ui-monospace,monospace;background:var(--bg);padding:8px 10px;border-radius:8px;word-break:break-all;display:block}
 .empty{text-align:center;color:var(--mut);padding:26px 10px}.err{color:var(--dg);font-size:14px}
 
-</style></head><body><div class="langbar"><button class="g" id="langbtn" aria-label="Eesti keel" title="Eesti keel"><svg viewBox="0 0 33 22" aria-hidden="true"><rect width="33" height="7.34" fill="#0072CE"/><rect y="7.33" width="33" height="7.34" fill="#000000"/><rect y="14.66" width="33" height="7.34" fill="#FFFFFF"/></svg></button></div><main id="app">Loading…</main>
+</style></head><body><div class="langbar"><button class="g" id="langbtn" aria-label="Eesti keel" title="Eesti keel"><svg viewBox="0 0 33 21" aria-hidden="true"><rect width="33" height="7" fill="#0072CE"/><rect y="7" width="33" height="7" fill="#000000"/><rect y="14" width="33" height="7" fill="#FFFFFF"/></svg></button></div><main id="app">Loading…</main>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInWithPopup,signOut,GoogleAuthProvider,FacebookAuthProvider,OAuthProvider,signInWithCredential,signInWithRedirect,getRedirectResult,deleteUser} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
@@ -148,7 +148,7 @@ function trTree(node){
   trEl(node);
   const w=document.createTreeWalker(node,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT);
   let n;while((n=w.nextNode()))n.nodeType===3?trNode(n):trEl(n)}
-const FLAG_ET='<svg viewBox="0 0 33 22" aria-hidden="true"><rect width="33" height="7.34" fill="#0072CE"/><rect y="7.33" width="33" height="7.34" fill="#000000"/><rect y="14.66" width="33" height="7.34" fill="#FFFFFF"/></svg>';const FLAG_EN='<svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="ukA"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="ukB"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#ukA)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#FFFFFF" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ukB)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#FFFFFF" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>';
+const FLAG_ET='<svg viewBox="0 0 33 21" aria-hidden="true"><rect width="33" height="7" fill="#0072CE"/><rect y="7" width="33" height="7" fill="#000000"/><rect y="14" width="33" height="7" fill="#FFFFFF"/></svg>';const FLAG_EN='<svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="ukA"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="ukB"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#ukA)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#FFFFFF" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ukB)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#FFFFFF" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>';
 function setLang(l){
   LANG=l;try{localStorage.setItem("tl.lang",l)}catch(e){}
   document.documentElement.lang=l;document.title=l==="et"?"Treeningpäevik":"Training Log";
