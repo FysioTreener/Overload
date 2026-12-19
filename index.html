@@ -349,7 +349,7 @@ function editor(){
    d.exercises.map((e,ei)=>{const x=a(di,ei);
     return '<div class="exb"><div class="row"><input '+x+' data-f="name" list="lib" value="'+esc(e.name)+'" placeholder="Exercise"><button class="g d" data-a="rme" '+x+'>✕</button></div>'+
     '<select '+x+' data-f="mode">'+Object.keys(U).map(m=>'<option value="'+m+'"'+(e.mode===m?' selected':'')+'>'+{reps:"Reps",time:"Time (sec)",distance:"Distance (m)"}[m]+'</option>').join("")+'</select>'+
-    ['warm','work'].map(k=>'<div style="margin-top:10px"><b>'+(k==="warm"?"Warm-up sets":"Working sets")+'</b></div>'+(e[k].length?'<div class="exl"><span>Weight / level of difficulty</span><span>'+TL[e.mode||"reps"][k==="warm"?0:1]+'</span><i></i></div>':'')+
+    ['warm','work'].map(k=>'<div style="margin-top:10px"><b>'+(k==="warm"?"Warm-up sets":"Working sets")+'</b></div>'+(e[k].length?'<div class="exl"><span>Weight / level</span><span>'+TL[e.mode||"reps"][k==="warm"?0:1]+'</span><i></i></div>':'')+
      e[k].map((s,si)=>{const y=x+' data-k="'+k+'" data-s="'+si+'"';return '<div class="row"><input '+y+' data-f="load" value="'+esc(s.load)+'" placeholder="20 or Level 3"><input '+y+' data-f="target" value="'+esc(s.target)+'" placeholder="'+(k==="warm"?"10":"8-12")+'"><button class="g d sx" data-a="rms" '+y+'>✕</button></div>'}).join("")+
      '<button class="g" data-a="adds" '+x+' data-k="'+k+'">+ '+(k==="warm"?"warm-up":"working")+' set</button>').join("")+'</div>'}).join("")+
    '<button class="w" data-a="adde" '+a(di)+'>+ Exercise</button></div>').join("")+
