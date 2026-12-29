@@ -312,12 +312,12 @@ function flatEx(w){const a=[];w.days.forEach((d,di)=>d.exercises.forEach((e,ei)=
 function nextEx(){const w=weeks.find(x=>x.id===wk);if(!w)return null;return flatEx(w).find(([di,ei])=>sets(w.days[di].exercises[ei]).some(x=>!ldone(di,ei,x)))||null}
 /* ---------- help text on long-press (RIR) ---------- */
 const TIPS={rir:{
- en:{t:"What is RIR?",p:["RIR (Reps In Reserve): how many quality reps (technically correct, full range of motion, controlled tempo and pain-free) you could still have done after finishing the set."],
-  l:["0 = you could not have done another rep","1 = you could have done 1 more rep","2 = you could have done 2 more reps","3 = you could have done 3 more reps","4+ = you could have done 4 or more reps"],
-  n:["Your answer helps adjust the weights or other variables (for example the rep range) in upcoming workouts where needed.","For example, if you mark an RIR above 2 on most working sets, then, depending on the goal of the exercise, there is reason to increase the number of reps or the weight. If you mark “0” on most working sets, it is a sign that you train at or near your limit most of the time.","Although the body needs to be challenged to bring about adaptations (for example more muscle mass or maximal strength), constantly training to maximum capacity can increase the risk of overuse injuries and trauma."]},
- et:{t:"Mis on RIR?",p:["RIR (Reps In Reserve) ehk varukordused: mitu kvaliteetset (tehniliselt korrektset, täisamplituudiga, kontrollitud tempoga ja valuvaba) kordust oleksid pärast seeria lõppu veel võimeline sooritama."],
-  l:["0 = ühtegi kordust poleks enam jaksanud sooritada","1 = oleksin jaksanud veel 1 korduse sooritada","2 = oleksin jaksanud veel 2 kordust sooritada","3 = oleksin jaksanud veel 3 kordust sooritada","4+ = oleksin jaksanud veel 4 või rohkem kordust sooritada"],
-  n:["Sinu vastus aitab vajadusel järgmistel treeningutel raskuseid või muid muutujaid (näiteks korduste vahemik) kohandada.","Näiteks, kui märgid enamikul tööseeriatest RIR väärtuse suuremaks kui 2, on sõltuvalt harjutuse eesmärgist põhjust korduste arvu või raskust suurendada. Kui märgid enamikul tööseeriatest vastuseks “0”, on see märgiks, et treenid enamuse ajast võimete piiril või selle lähedal.","Ehkki kehale on vaja kohastumuste (näiteks suurem lihasmass või maksimaalne jõud) esilekutsumiseks esitada väljakutseid, võib pidev maksimaalse suutlikkuseni treenimine suurendada ülekoormusvigastuste ja traumade tekkimise riski."]}}};
+ en:{t:"What is RIR?",p:["RIR (Reps In Reserve): how many quality reps (correct technique, full range of motion, controlled tempo, pain-free) you could still have done after the set."],
+  l:["0 = could not do another rep","1 = 1 more rep","2 = 2 more reps","3 = 3 more reps","4+ = 4 or more reps"],
+  n:["Your answer helps adjust the weight or reps in later workouts: if most working sets are above 2, there is reason to increase the load; if most are 0, you are training at your limit all the time, which raises the risk of overuse injuries."]},
+ et:{t:"Mis on RIR?",p:["RIR (Reps In Reserve) ehk varukordused: mitu kvaliteetset kordust (korrektne tehnika, täisamplituud, kontrollitud tempo, valuvaba) oleksid pärast seeriat veel suutnud teha."],
+  l:["0 = rohkem ei jaksanud","1 = veel 1 kordus","2 = veel 2 kordust","3 = veel 3 kordust","4+ = veel 4 või rohkem"],
+  n:["Vastus aitab järgmistel treeningutel raskust või kordusi kohandada: kui enamikul tööseeriatest on RIR üle 2, on põhjust koormust suurendada; kui enamikul on 0, treenid pidevalt piiri peal, mis suurendab ülekoormusvigastuste riski."]}}};
 function showTip(key){
   if(document.querySelector(".tipov"))return;
   const T=TIPS[key];if(!T)return;
