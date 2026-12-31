@@ -312,12 +312,12 @@ function flatEx(w){const a=[];w.days.forEach((d,di)=>d.exercises.forEach((e,ei)=
 function nextEx(){const w=weeks.find(x=>x.id===wk);if(!w)return null;return flatEx(w).find(([di,ei])=>sets(w.days[di].exercises[ei]).some(x=>!ldone(di,ei,x)))||null}
 /* ---------- help text on long-press (RIR) ---------- */
 const TIPS={rir:{
- en:{t:"What is RIR?",p:["RIR (Reps In Reserve): how many quality reps (correct technique, full range of motion, controlled tempo, pain-free) you could still have done after the set."],
-  l:["0 = could not do another rep","1 = 1 more rep","2 = 2 more reps","3 = 3 more reps","4+ = 4 or more reps"],
-  n:["Your answer helps adjust the weight or reps in later workouts: if most working sets are above 2, there is reason to increase the load; if most are 0, you are training at your limit all the time, which raises the risk of overuse injuries."]},
- et:{t:"Mis on RIR?",p:["RIR (Reps In Reserve) ehk varukordused: mitu kvaliteetset kordust (korrektne tehnika, täisamplituud, kontrollitud tempo, valuvaba) oleksid pärast seeriat veel suutnud teha."],
-  l:["0 = rohkem ei jaksanud","1 = veel 1 kordus","2 = veel 2 kordust","3 = veel 3 kordust","4+ = veel 4 või rohkem"],
-  n:["Vastus aitab järgmistel treeningutel raskust või kordusi kohandada: kui enamikul tööseeriatest on RIR üle 2, on põhjust koormust suurendada; kui enamikul on 0, treenid pidevalt piiri peal, mis suurendab ülekoormusvigastuste riski."]}}};
+ en:{t:"What is RIR?",p:["RIR (Reps in Reserve): how many high quality reps (correct form, full range of motion, controlled tempo, pain-free) could you still have done after finishing the set."],
+  l:["0 = could not have done another rep","1 = could have done one more rep","2 = could have done two more reps","3 = could have done three more reps","4+ = could have done four or more reps"],
+  n:["Your answer helps adjust the weight, reps or other training variables in future workouts."]},
+ et:{t:"Mis on RIR?",p:["RIR (Reps in Reserve): mitu kvaliteetset (korrektne tehnika, täielik liikumisamplituud, kontrollitud tempo, valuvaba) kordust oleksid pärast seeria lõpetamist veel suutnud sooritada."],
+  l:["0 = ei oleks suutnud ühtegi kordust sooritada","1 = oleks suutnud ühe korduse veel sooritada","2 = oleks suutnud kaks kordust veel sooritada","3 = oleks suutnud kolm kordust veel sooritada","4+ = oleks suutnud neli või enam kordust veel sooritada"],
+  n:["Sinu vastus aitab tulevastes treeningutes raskusi, korduseid ja muid treeninguga seotud muutujaid sättida."]}}};
 function showTip(key){
   if(document.querySelector(".tipov"))return;
   const T=TIPS[key];if(!T)return;
